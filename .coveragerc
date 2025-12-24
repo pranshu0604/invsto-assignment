@@ -1,0 +1,22 @@
+# Coverage configuration for unittest
+[run]
+source = app
+omit = 
+    */tests/*
+    */venv/*
+    */__pycache__/*
+
+[report]
+precision = 2
+show_missing = True
+skip_covered = False
+fail_under = 75
+# Note: Database connection code is excluded from coverage as it requires live DB
+exclude_lines =
+    pragma: no cover
+    await prisma_client.connect
+    await prisma_client.disconnect
+    if not prisma_client.is_connected
+
+[html]
+directory = htmlcov
